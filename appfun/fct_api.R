@@ -161,7 +161,7 @@ fetch_doaj_oa_start_impl <- function(journal_title) {
       encoded_title <- URLencode(journal_title, reserved = TRUE)
       url <- paste0("https://doaj.org/api/v4/search/journals/", encoded_title)
 
-      res <- http_get_retry(url, query = NULL, times = 4, timeout(10))
+      res <- http_get_retry(url, query = NULL, times = 4, timeout(45))
 
       if (status_code(res) == 200) {
         data <- fromJSON(

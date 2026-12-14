@@ -162,7 +162,7 @@ if (inherits(doaj, "error")) {
 enc <- URLencode(DOAJ_TEST_JOURNAL, reserved = TRUE)
 res <- tryCatch(
   http_get_retry(paste0("https://doaj.org/api/v4/search/journals/", enc),
-                 times = 4, timeout(15)),
+                 times = 4, timeout(45)),
   error = function(e) e
 )
 if (inherits(res, "error")) {
@@ -189,7 +189,7 @@ if (inherits(res, "error")) {
 # review it, then update tests/doaj_openapi.baseline.json.
 spec_txt <- NULL
 for (u in DOAJ_SPEC_URLS) {
-  r <- tryCatch(http_get_retry(u, times = 2, timeout(15)), error = function(e) NULL)
+  r <- tryCatch(http_get_retry(u, times = 2, timeout(45)), error = function(e) NULL)
   if (!is.null(r) && status_code(r) == 200) {
     spec_txt <- content(r, "text", encoding = "UTF-8"); break
   }
